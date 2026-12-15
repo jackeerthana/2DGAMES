@@ -118,12 +118,12 @@
     getLayoutMetrics() {
       const w = this.width;
       const h = this.height;
-      const topSafe = h < 620 ? 78 : 90;
-      const bottomSafe = w < 780 ? 115 : 94;
-      const usableH = Math.max(220, h - topSafe - bottomSafe);
+      const topSafe = h < 620 ? 74 : 92;
+      const bottomSafe = w < 780 ? 128 : 98;
+      const usableH = Math.max(200, h - topSafe - bottomSafe);
       const centerX = w * 0.5;
-      const centerY = topSafe + usableH * 0.5;
-      const scale = Math.min(w / 1160, usableH / 520, 1.15);
+      const centerY = topSafe + usableH * 0.48;
+      const scale = Math.max(0.32, Math.min(w / 1080, usableH / 490, 1.15));
       return { w, h, centerX, centerY, usableH, topSafe, bottomSafe, scale };
     }
 
@@ -272,6 +272,7 @@
       }, { passive: false });
       window.addEventListener('touchmove', onMove, { passive: true });
       window.addEventListener('touchend', onUp);
+      window.addEventListener('touchcancel', onUp);
     }
 
     bindKeyboard() {
