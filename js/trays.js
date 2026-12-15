@@ -100,8 +100,12 @@
       ctx.fillStyle = tray.flash > 0.1 ? 'rgba(0, 230, 118, 0.35)' : 'rgba(11, 29, 56, 0.92)';
       ctx.strokeStyle = tray.progress > 0.75 ? '#00e676' : '#00f0ff';
       ctx.lineWidth = 2 * scale;
-      ctx.beginPath();
-      ctx.roundRect(-tw / 2, -th / 2, tw, th, 10 * scale);
+      if (Nautilus.Chambers && Nautilus.Chambers.roundRect) {
+        Nautilus.Chambers.roundRect(ctx, -tw / 2, -th / 2, tw, th, 10 * scale);
+      } else {
+        ctx.beginPath();
+        ctx.rect(-tw / 2, -th / 2, tw, th);
+      }
       ctx.fill();
       ctx.stroke();
 
