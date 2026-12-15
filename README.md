@@ -16,14 +16,20 @@ You operate the fictional **G1052 Nautilus Autoclave** stationed across abyssal 
 
 ---
 
-## 2. Levels
+## 2. Levels (4 Sectors)
 
 1. **SECTOR 01 — THE AWAKENING**
    - **Depth:** `2,400M // CYAN TRENCH`
    - **Mechanics:** Accessible introduction to dual-node balancing, static `40–70 BAR` safe band, and `4` sterilization trays with bridge comms hints.
-2. **SECTOR 02 — THE ABYSSAL FINALE**
-   - **Depth:** `6,800M // HADAL VENT ZONE`
-   - **Mechanics:** Dynamically shifting safe pressure band, stronger asymmetric thermal drift, `6` high-density trays, and roaming **Abyssal Leviathans** that telegraph and discharge pressure surges into individual chambers.
+2. **SECTOR 02 — THERMAL CROSSROADS**
+   - **Depth:** `4,200M // HYDROTHERMAL RIFT`
+   - **Mechanics:** Narrower `42–66 BAR` safe band, `5` trays, and periodic **Hydrothermal Vent Plumes** that superheat individual chambers.
+3. **SECTOR 03 — LEVIATHAN CORRIDOR**
+   - **Depth:** `6,800M // HADAL TRENCH`
+   - **Mechanics:** Dynamically shifting safe pressure band, `6` trays, and roaming **Abyssal Leviathans** that telegraph and discharge EMP pressure surges.
+4. **SECTOR 04 — THE ABYSSAL FINALE**
+   - **Depth:** `10,900M // CHALLENGER CORE`
+   - **Mechanics:** Rapidly shifting safe band, intense asymmetric drift, `8` high-density trays, and combined **Leviathan EMPs + Hydrothermal Vent Surges**.
 
 ---
 

@@ -57,15 +57,21 @@ const mockEngine = {
   }
 };
 
-// 1. Verify Level Definitions
-assert.strictEqual(Nautilus.Levels.count(), 2, 'Should have exactly 2 levels');
+// 1. Verify Level Definitions (4 progressive levels)
+assert.strictEqual(Nautilus.Levels.count(), 4, 'Should have 4 levels');
 const l1 = Nautilus.Levels.get(0);
 const l2 = Nautilus.Levels.get(1);
+const l3 = Nautilus.Levels.get(2);
+const l4 = Nautilus.Levels.get(3);
 assert.strictEqual(l1.title, 'THE AWAKENING');
-assert.strictEqual(l2.title, 'THE ABYSSAL FINALE');
-assert.strictEqual(l1.hazardsEnabled, false);
-assert.strictEqual(l2.hazardsEnabled, true);
-assert(l2.trayTarget > l1.trayTarget, 'Level 2 should require more trays than Level 1');
+assert.strictEqual(l2.title, 'THERMAL CROSSROADS');
+assert.strictEqual(l3.title, 'LEVIATHAN CORRIDOR');
+assert.strictEqual(l4.title, 'THE ABYSSAL FINALE');
+assert.strictEqual(l1.hazardMode, 'none');
+assert.strictEqual(l2.hazardMode, 'vents');
+assert.strictEqual(l3.hazardMode, 'leviathan');
+assert.strictEqual(l4.hazardMode, 'combined');
+assert(l4.trayTarget > l3.trayTarget && l3.trayTarget > l2.trayTarget && l2.trayTarget > l1.trayTarget, 'Tray targets should scale across all 4 levels');
 
 // 2. Verify Simulation & Tray Completion on Level 1
 Nautilus.Simulation.reset(l1);
@@ -100,8 +106,8 @@ for (let i = 0; i < 100; i++) {
 }
 assert(failedReason && failedReason.includes('ruptured'), 'Overpressure must trigger breach failure');
 
-// 4. Verify Level 2 Hazard Impulse
-Nautilus.Simulation.reset(l2);
+// 4. Verify Level 4 Hazard Impulse
+Nautilus.Simulation.reset(l4);
 const beforeAlpha = Nautilus.Simulation.state.alphaPressure;
 Nautilus.Simulation.applyHazardImpulse('alpha', 17);
 assert.strictEqual(Nautilus.Simulation.state.alphaPressure, beforeAlpha + 17, 'Hazard impulse must shift chamber pressure');
