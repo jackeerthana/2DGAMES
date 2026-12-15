@@ -117,15 +117,28 @@
     render(ctx, t) {
       const w = this.w;
       const h = this.h;
-      const isAbyssal = this.levelTheme === 1;
+      const theme = this.levelTheme || 0;
+      const isAbyssal = theme >= 2;
 
-      // 1. Deep Ocean Gradient
+      // 1. Deep Ocean Gradient per Sector
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      if (isAbyssal) {
+      if (theme === 1) {
+        // Sector 2: Hydrothermal Rift (Teal / Warm Amber)
+        grad.addColorStop(0, '#061a26');
+        grad.addColorStop(0.55, '#091522');
+        grad.addColorStop(1, '#07060d');
+      } else if (theme === 2) {
+        // Sector 3: Leviathan Corridor (Deep Violet)
         grad.addColorStop(0, '#09071a');
         grad.addColorStop(0.5, '#0b102c');
         grad.addColorStop(1, '#040610');
+      } else if (theme === 3) {
+        // Sector 4: Abyssal Finale (Challenger Core Crimson-Violet)
+        grad.addColorStop(0, '#13061a');
+        grad.addColorStop(0.5, '#120822');
+        grad.addColorStop(1, '#05020a');
       } else {
+        // Sector 1: Cyan Trench
         grad.addColorStop(0, '#041229');
         grad.addColorStop(0.55, '#030c1d');
         grad.addColorStop(1, '#02060f');
@@ -135,12 +148,12 @@
 
       // 2. Volumetric God-Rays
       ctx.save();
+      const rayRgb = theme === 1 ? '255, 183, 3' : theme === 2 ? '157, 78, 221' : theme === 3 ? '255, 59, 92' : '0, 240, 255';
       for (let i = 0; i < 4; i++) {
         const rayX = w * (0.18 + i * 0.22) + Math.sin(t * 0.22 + i) * 35;
         const rayGrad = ctx.createLinearGradient(rayX, 0, rayX + 90, h * 0.85);
-        const rayColor = isAbyssal ? '157, 78, 221' : '0, 240, 255';
-        rayGrad.addColorStop(0, `rgba(${rayColor}, 0.065)`);
-        rayGrad.addColorStop(1, `rgba(${rayColor}, 0)`);
+        rayGrad.addColorStop(0, `rgba(${rayRgb}, 0.065)`);
+        rayGrad.addColorStop(1, `rgba(${rayRgb}, 0)`);
         ctx.fillStyle = rayGrad;
         ctx.beginPath();
         ctx.moveTo(rayX - 30, 0);
