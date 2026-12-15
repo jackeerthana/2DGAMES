@@ -248,6 +248,9 @@
         const activate = (e) => {
           e.preventDefault();
           if (this.engine.state !== Nautilus.STATES.PLAYING) return;
+          if (btn.setPointerCapture && e.pointerId !== undefined) {
+            try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          }
           if (Nautilus.Valves) Nautilus.Valves.setValveState(id, true);
         };
 
@@ -255,12 +258,10 @@
           if (Nautilus.Valves) Nautilus.Valves.setValveState(id, false);
         };
 
-        btn.addEventListener('mousedown', activate);
-        btn.addEventListener('touchstart', activate, { passive: false });
-        window.addEventListener('mouseup', deactivate);
-        window.addEventListener('touchend', deactivate);
-        window.addEventListener('touchcancel', deactivate);
-        btn.addEventListener('mouseleave', deactivate);
+        btn.addEventListener('pointerdown', activate);
+        btn.addEventListener('pointerup', deactivate);
+        btn.addEventListener('pointercancel', deactivate);
+        btn.addEventListener('lostpointercapture', deactivate);
       });
     }
 

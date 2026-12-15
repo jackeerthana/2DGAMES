@@ -239,40 +239,35 @@
     bindCanvasPointers() {
       const getPos = (e) => {
         const rect = this.canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       };
 
-      const onDown = (e) => {
+      this.canvas.addEventListener('pointerdown', (e) => {
         if (this.state !== STATES.PLAYING) return;
+        e.preventDefault();
         const pos = getPos(e);
-        if (Nautilus.Valves) Nautilus.Valves.onPointerDown(pos.x, pos.y);
-      };
+        if (Nautilus.Valves) Nautilus.Valves.onPointerDown(pos.x, pos.y, e.pointerId);
+      });
 
-      const onMove = (e) => {
+      window.addEventListener('pointermove', (e) => {
         if (this.state !== STATES.PLAYING) return;
         const pos = getPos(e);
         if (Nautilus.Valves) Nautilus.Valves.onPointerMove(pos.x, pos.y);
+      });
+
+      const releasePointer = (e) => {
+        if (Nautilus.Valves) Nautilus.Valves.onPointerUp(e.pointerId);
       };
 
-      const onUp = () => {
-        if (Nautilus.Valves) Nautilus.Valves.onPointerUp();
-      };
+      window.addEventListener('pointerup', releasePointer);
+      window.addEventListener('pointercancel', releasePointer);
 
-      this.canvas.addEventListener('mousedown', onDown);
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-
-      this.canvas.addEventListener('touchstart', (e) => {
-        if (this.state === STATES.PLAYING) {
-          e.preventDefault();
-          onDown(e);
-        }
-      }, { passive: false });
-      window.addEventListener('touchmove', onMove, { passive: true });
-      window.addEventListener('touchend', onUp);
-      window.addEventListener('touchcancel', onUp);
+      window.addEventListener('blur', () => {
+        if (Nautilus.Valves) Nautilus.Valves.reset();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && Nautilus.Valves) Nautilus.Valves.reset();
+      });
     }
 
     bindKeyboard() {

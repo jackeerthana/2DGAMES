@@ -24,7 +24,7 @@
         'equalize': 0
       };
       this.hitZones = [];
-      this.pointerValve = null;
+      this.activePointers = new Map();
       this.hoveredValve = null;
       this.steamTimer = 0;
     }
@@ -33,7 +33,7 @@
       for (const k of Object.keys(this.activeValves)) {
         this.activeValves[k] = false;
       }
-      this.pointerValve = null;
+      this.activePointers.clear();
       this.syncDockButtons();
     }
 
@@ -91,10 +91,10 @@
       return null;
     }
 
-    onPointerDown(x, y) {
+    onPointerDown(x, y, pointerId = 0) {
       const hit = this.findHit(x, y);
       if (hit) {
-        this.pointerValve = hit;
+        this.activePointers.set(pointerId, hit);
         this.setValveState(hit, true);
       }
     }
@@ -106,10 +106,21 @@
       }
     }
 
-    onPointerUp() {
-      if (this.pointerValve) {
-        this.setValveState(this.pointerValve, false);
-        this.pointerValve = null;
+    onPointerUp(pointerId = 0) {
+      if (this.activePointers.has(pointerId)) {
+        const valveId = this.activePointers.get(pointerId);
+        this.activePointers.delete(pointerId);
+        // Only deactivate if no other pointer is holding the same valve
+        let stillHeld = false;
+        for (const v of this.activePointers.values()) {
+          if (v === valveId) {
+            stillHeld = true;
+            break;
+          }
+        }
+        if (!stillHeld) {
+          this.setValveState(valveId, false);
+        }
       }
     }
 
