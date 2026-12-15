@@ -52,16 +52,19 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
   background-color: var(--bg-abyss);
   color: var(--text-main);
   font-family: var(--font-display);
   line-height: 1.4;
+  touch-action: manipulation;
 }
 
 #app-shell {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, #091d3a 0%, #030812 75%);
 }
@@ -73,6 +76,7 @@ body {
   height: 100%;
   display: block;
   z-index: 1;
+  touch-action: none;
 }
 
 /* ==========================================================================
@@ -842,15 +846,17 @@ body {
 .result-card {
   width: 100%;
   max-width: 440px;
+  max-height: 90dvh;
+  overflow-y: auto;
   background: var(--bg-panel-solid);
   border: 1px solid var(--border-glow);
   border-radius: var(--radius-lg);
-  padding: 30px 28px;
+  padding: 28px 24px;
   box-shadow: var(--shadow-panel), var(--shadow-cyan);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   animation: modalPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1074,8 +1080,10 @@ input[type="range"] {
   }
 
   .valve-btn {
-    padding: 8px 10px;
-    font-size: 0.72rem;
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: 0.74rem;
+    touch-action: none;
   }
 
   .keycap {
@@ -1105,5 +1113,39 @@ input[type="range"] {
   .hud-hint {
     font-size: 0.74rem;
     padding: 6px 12px;
+  }
+
+  .hud-bottom-dock {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .valve-btn {
+    padding: 8px 10px;
+    min-height: 42px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-height: 520px) {
+  .screen-hud {
+    padding: 6px 12px;
+  }
+
+  .hud-card {
+    padding: 4px 8px;
+  }
+
+  .hud-bottom-dock {
+    padding: 5px 10px;
+  }
+
+  .dock-title {
+    display: none;
+  }
+
+  .valve-btn {
+    padding: 6px 10px;
+    min-height: 36px;
   }
 }
