@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="abyssGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#0a2444" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#040b18" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#abyssGlow)" stroke="#00f0ff" stroke-width="3"/>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#8a2be2" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M64 24 C84 24 98 40 98 64 C98 86 80 100 62 100 C46 100 36 88 36 74 C36 62 46 54 56 54 C64 54 70 60 70 68 C70 74 65 78 60 78" fill="none" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="5" fill="#00f0ff"/>
+</svg>
