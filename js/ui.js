@@ -302,6 +302,9 @@
         const best = this.engine.progress.bestScores[lvl.id] || 0;
         const rating = this.engine.progress.ratings[lvl.id] || '—';
 
+        const accent = lvl.accentColor || '#00f0ff';
+        const prevSector = String(lvl.id - 1).padStart(2, '0');
+
         const card = document.createElement('article');
         card.className = `level-card${isLocked ? ' locked' : ''}`;
         card.innerHTML = `
@@ -311,8 +314,8 @@
               ${isLocked ? 'LOCKED' : 'UNLOCKED'}
             </span>
             <svg width="110" height="72" viewBox="0 0 110 72" aria-hidden="true">
-              <circle cx="24" cy="36" r="16" fill="none" stroke="${lvl.id === 1 ? '#00f0ff' : '#c77dff'}" stroke-width="2.5"/>
-              <circle cx="86" cy="36" r="16" fill="none" stroke="${lvl.id === 1 ? '#00f0ff' : '#c77dff'}" stroke-width="2.5"/>
+              <circle cx="24" cy="36" r="16" fill="none" stroke="${accent}" stroke-width="2.5"/>
+              <circle cx="86" cy="36" r="16" fill="none" stroke="${accent}" stroke-width="2.5"/>
               <line x1="40" y1="36" x2="70" y2="36" stroke="#ffb703" stroke-width="3"/>
               <circle cx="55" cy="36" r="10" fill="#08162c" stroke="#00e676" stroke-width="2.5"/>
             </svg>
@@ -326,7 +329,7 @@
               <span>BEST: ${best} (${rating})</span>
             </div>
             <button class="btn ${isLocked ? 'btn-ghost' : 'btn-primary'}" ${isLocked ? 'disabled' : ''}>
-              ${isLocked ? 'CLEAR SECTOR 01 FIRST' : 'DEPLOY TO SECTOR'}
+              ${isLocked ? `CLEAR SECTOR ${prevSector} FIRST` : 'DEPLOY TO SECTOR'}
             </button>
           </div>
         `;
