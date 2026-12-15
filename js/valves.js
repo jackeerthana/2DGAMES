@@ -152,14 +152,15 @@
       if (!Nautilus.Chambers) return;
       const geo = Nautilus.Chambers.getGeometry(metrics);
       const s = geo.scale;
-      const vr = 24 * s;
+      const vr = Math.max(14, 24 * s);
+      const compact = metrics.w < 640;
 
       this.hitZones = [
-        { id: 'alpha-in', x: geo.alpha.x - 46 * s, y: geo.alpha.y + geo.alpha.h * 0.5 + 34 * s, r: vr, label: 'IN +', key: 'Q', color: '#00f0ff' },
-        { id: 'alpha-out', x: geo.alpha.x + 46 * s, y: geo.alpha.y + geo.alpha.h * 0.5 + 34 * s, r: vr, label: 'VENT −', key: 'A', color: '#ffb703' },
-        { id: 'beta-in', x: geo.beta.x - 46 * s, y: geo.beta.y + geo.beta.h * 0.5 + 34 * s, r: vr, label: 'IN +', key: 'E', color: '#00f0ff' },
-        { id: 'beta-out', x: geo.beta.x + 46 * s, y: geo.beta.y + geo.beta.h * 0.5 + 34 * s, r: vr, label: 'VENT −', key: 'D', color: '#ffb703' },
-        { id: 'equalize', x: geo.core.x, y: geo.core.y + geo.core.r + 52 * s, r: vr * 1.05, label: 'SYNC', key: 'SPACE', color: '#c77dff' }
+        { id: 'alpha-in', x: geo.alpha.x - Math.max(24, 46 * s), y: geo.alpha.y + geo.alpha.h * 0.5 + Math.max(22, 34 * s), r: vr, label: 'IN +', key: 'Q', color: '#00f0ff', compact },
+        { id: 'alpha-out', x: geo.alpha.x + Math.max(24, 46 * s), y: geo.alpha.y + geo.alpha.h * 0.5 + Math.max(22, 34 * s), r: vr, label: 'VENT −', key: 'A', color: '#ffb703', compact },
+        { id: 'beta-in', x: geo.beta.x - Math.max(24, 46 * s), y: geo.beta.y + geo.beta.h * 0.5 + Math.max(22, 34 * s), r: vr, label: 'IN +', key: 'E', color: '#00f0ff', compact },
+        { id: 'beta-out', x: geo.beta.x + Math.max(24, 46 * s), y: geo.beta.y + geo.beta.h * 0.5 + Math.max(22, 34 * s), r: vr, label: 'VENT −', key: 'D', color: '#ffb703', compact },
+        { id: 'equalize', x: geo.core.x, y: geo.core.y + geo.core.r + Math.max(30, 52 * s), r: vr * 1.05, label: 'SYNC', key: 'SPACE', color: '#c77dff', compact }
       ];
 
       for (const z of this.hitZones) {
@@ -213,7 +214,8 @@
       ctx.fillStyle = active ? '#ffffff' : '#9bb6d8';
       ctx.font = `700 ${Math.max(9, Math.round(10 * scale))}px "Cascadia Code", Consolas, monospace`;
       ctx.textAlign = 'center';
-      ctx.fillText(`${z.label} [${z.key}]`, 0, z.r + 15 * scale);
+      const text = z.compact ? z.label : `${z.label} [${z.key}]`;
+      ctx.fillText(text, 0, z.r + Math.max(12, 15 * scale));
 
       ctx.restore();
     }
