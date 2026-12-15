@@ -112,4 +112,20 @@ const beforeAlpha = Nautilus.Simulation.state.alphaPressure;
 Nautilus.Simulation.applyHazardImpulse('alpha', 17);
 assert.strictEqual(Nautilus.Simulation.state.alphaPressure, beforeAlpha + 17, 'Hazard impulse must shift chamber pressure');
 
+// 5. Verify HTML/DOM IDs and Script/Asset Paths
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const uiJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui.js'), 'utf8');
+const engineJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'engine.js'), 'utf8');
+
+const srcs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+for (const s of srcs) {
+  const p = path.join(__dirname, '..', s);
+  assert(fs.existsSync(p), `Missing asset or script referenced in index.html: ${s}`);
+}
+
+const ids = [...(uiJs + engineJs).matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
+for (const id of new Set(ids)) {
+  assert(html.includes(`id="${id}"`), `Missing DOM ID in index.html: ${id}`);
+}
+
 console.log('ALL QA VERIFICATION CHECKS PASSED!');
