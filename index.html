@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/nautilus-emblem.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <div id="app-shell">
     <!-- Persistent Ambient & Game Canvas -->
@@ -126,7 +128,8 @@
           </div>
           <div class="hud-controls">
             <button id="btn-hud-mute" class="icon-btn" title="Toggle Audio (M)" aria-label="Toggle Audio">🔊</button>
-            <button id="btn-hud-restart" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+            <button id="btn-hud-restart" class="icon-btn" title="Restart Level (R)"
+              aria-label="Restart Level">↻</button>
             <button id="btn-hud-pause" class="icon-btn" title="Pause (Esc / P)" aria-label="Pause Game">⏸</button>
           </div>
         </div>
@@ -247,7 +250,8 @@
     </div>
 
     <!-- Instructions / Operations Manual Modal -->
-    <div id="modal-instructions" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Operations Manual">
+    <div id="modal-instructions" class="modal-overlay hidden" role="dialog" aria-modal="true"
+      aria-label="Operations Manual">
       <div class="modal-card modal-wide">
         <div class="modal-eyebrow">OPERATOR BRIEFING // G1052</div>
         <h2>OPERATIONS MANUAL</h2>
@@ -255,19 +259,25 @@
         <div class="manual-grid">
           <div class="manual-block">
             <h3>1. OBJECTIVE</h3>
-            <p>Sterilize all sealed bio-trays inside <strong>Node Alpha</strong> and <strong>Node Beta</strong> by keeping the <strong>Central Autoclave Pressure</strong> inside the glowing <strong>Safe Operating Band</strong>.</p>
+            <p>Sterilize all sealed bio-trays inside <strong>Node Alpha</strong> and <strong>Node Beta</strong> by
+              keeping the <strong>Central Autoclave Pressure</strong> inside the glowing <strong>Safe Operating
+                Band</strong>.</p>
           </div>
           <div class="manual-block">
             <h3>2. VALVE CONTROLS</h3>
-            <p>Click/hold the valve wheels on screen, use the bottom dock buttons, or use keyboard shortcuts: <strong>Q / A</strong> (Alpha Intake/Vent), <strong>E / D</strong> (Beta Intake/Vent), and <strong>SPACE</strong> to cross-equalize both chambers.</p>
+            <p>Click/hold the valve wheels on screen, use the bottom dock buttons, or use keyboard shortcuts: <strong>Q
+                / A</strong> (Alpha Intake/Vent), <strong>E / D</strong> (Beta Intake/Vent), and <strong>SPACE</strong>
+              to cross-equalize both chambers.</p>
           </div>
           <div class="manual-block">
             <h3>3. CHAMBER SYNC</h3>
-            <p>If Alpha and Beta drift too far apart in pressure, transfer efficiency drops. Use <strong>SYNC CHAMBERS (Space)</strong> to balance them rapidly.</p>
+            <p>If Alpha and Beta drift too far apart in pressure, transfer efficiency drops. Use <strong>SYNC CHAMBERS
+                (Space)</strong> to balance them rapidly.</p>
           </div>
           <div class="manual-block">
             <h3>4. ABYSSAL HAZARDS</h3>
-            <p>In deeper sectors, hydrothermal vents and abyssal Leviathan EMP pulses shift the safe band or surge chamber pressure. Watch the telegraphs and react fast!</p>
+            <p>In deeper sectors, hydrothermal vents and abyssal Leviathan EMP pulses shift the safe band or surge
+              chamber pressure. Watch the telegraphs and react fast!</p>
           </div>
         </div>
 
@@ -348,4 +358,5 @@
   <script src="js/ui.js"></script>
   <script src="js/engine.js"></script>
 </body>
+
 </html>
