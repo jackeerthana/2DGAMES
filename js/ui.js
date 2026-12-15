@@ -259,6 +259,7 @@
         btn.addEventListener('touchstart', activate, { passive: false });
         window.addEventListener('mouseup', deactivate);
         window.addEventListener('touchend', deactivate);
+        window.addEventListener('touchcancel', deactivate);
         btn.addEventListener('mouseleave', deactivate);
       });
     }
