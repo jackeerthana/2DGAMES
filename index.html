@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G1052 – NAUTILUS: THE ABYSS PROTOCOL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/nautilus-emblem.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Persistent Ambient & Game Canvas -->
+    <canvas id="game-canvas" aria-label="Nautilus Abyssal Autoclave Simulation"></canvas>
+
+    <!-- Screen Transition Curtain -->
+    <div id="transition-curtain" class="curtain hidden" aria-hidden="true">
+      <div class="curtain-scanner"></div>
+    </div>
+
+    <!-- Loading / Boot Screen -->
+    <section id="screen-loading" class="screen active" aria-label="System Boot">
+      <div class="boot-panel">
+        <img src="assets/nautilus-emblem.svg" alt="Nautilus Emblem" class="boot-emblem" />
+        <div class="boot-code">UNIT G1052 // ABYSSAL TRENCH SECTOR 7</div>
+        <h1 class="boot-title">NAUTILUS</h1>
+        <p class="boot-subtitle">THE ABYSS PROTOCOL</p>
+        <div class="boot-bar-track">
+          <div id="boot-bar-fill" class="boot-bar-fill"></div>
+        </div>
+        <div id="boot-status" class="boot-status">CALIBRATING BALLAST SENSORS...</div>
+      </div>
+    </section>
+
+    <!-- Main Menu Screen -->
+    <section id="screen-menu" class="screen" aria-label="Main Menu">
+      <header class="top-utility-bar">
+        <div class="unit-badge">
+          <span class="pulse-dot"></span>
+          <span>G1052 AUTOCLAVE ONLINE</span>
+        </div>
+        <div class="utility-actions">
+          <button id="btn-menu-mute" class="icon-btn" title="Toggle Audio (M)" aria-label="Toggle Audio">
+            <span class="icon-sound">🔊</span>
+          </button>
+          <button id="btn-menu-settings" class="icon-btn" title="Settings" aria-label="Settings">
+            <span>⚙</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="menu-hero">
+        <div class="logo-lockup">
+          <div class="emblem-ring">
+            <img src="assets/nautilus-emblem.svg" alt="Nautilus Emblem" class="hero-emblem" />
+          </div>
+          <div class="eyebrow">DEEP-SEA BALLAST STERILIZATION SYSTEM</div>
+          <h1 class="game-title">NAUTILUS</h1>
+          <div class="game-subtitle">THE ABYSS PROTOCOL</div>
+        </div>
+
+        <nav class="menu-actions" aria-label="Primary Navigation">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span class="btn-glow"></span>
+            <span class="btn-label">INITIATE PROTOCOL</span>
+            <span class="btn-sub">ENTER OPERATION</span>
+          </button>
+          <div class="menu-secondary-row">
+            <button id="btn-levels" class="btn btn-secondary">SECTORS / LEVELS</button>
+            <button id="btn-instructions" class="btn btn-secondary">OPERATIONS MANUAL</button>
+          </div>
+        </nav>
+
+        <footer class="menu-footer">
+          <div class="telemetry-pill">PRESSURE BAND: 40–70 BAR</div>
+          <div class="telemetry-pill">DUAL-NODE CHAMBER SYNC</div>
+          <div class="telemetry-pill">60 FPS CANVAS ENGINE</div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- Level Selection Screen -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <header class="screen-header">
+        <button id="btn-levels-back" class="btn btn-ghost">← BACK TO BRIDGE</button>
+        <div class="screen-title-group">
+          <span class="eyebrow">SECTOR DEPLOYMENT</span>
+          <h2>SELECT ABYSSAL DEPTH</h2>
+        </div>
+        <div class="header-spacer"></div>
+      </header>
+
+      <div class="levels-grid" id="levels-grid">
+        <!-- Populated dynamically by js/ui.js -->
+      </div>
+    </section>
+
+    <!-- Gameplay HUD Overlay -->
+    <section id="screen-gameplay" class="screen screen-hud" aria-label="Gameplay HUD">
+      <header class="hud-top">
+        <div class="hud-cluster hud-left">
+          <div class="hud-card">
+            <span class="hud-label">SECTOR</span>
+            <span id="hud-level-name" class="hud-value">L1: THE AWAKENING</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">TRAYS STERILIZED</span>
+            <span id="hud-trays" class="hud-value hud-cyan">0 / 4</span>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-center">
+          <div id="hud-alert-banner" class="alert-banner hidden">
+            <span class="alert-icon">⚠</span>
+            <span id="hud-alert-text">PRESSURE CRITICAL</span>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-right">
+          <div class="hud-card">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value hud-amber">0000</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">MULTIPLIER</span>
+            <span id="hud-combo" class="hud-value hud-violet">x1.0</span>
+          </div>
+          <div class="hud-controls">
+            <button id="btn-hud-mute" class="icon-btn" title="Toggle Audio (M)" aria-label="Toggle Audio">🔊</button>
+            <button id="btn-hud-restart" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+            <button id="btn-hud-pause" class="icon-btn" title="Pause (Esc / P)" aria-label="Pause Game">⏸</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contextual Hint Banner (Level 1 onboarding & Level 2 alerts) -->
+      <div id="hud-hint" class="hud-hint hidden">
+        <span class="hint-tag">BRIDGE COMMS</span>
+        <span id="hud-hint-text">Open Intake Valves to pressurize chambers into the green Safe Band.</span>
+      </div>
+
+      <!-- Bottom Quick-Control Dock (Synchronized with Canvas Valves & Keyboard) -->
+      <footer class="hud-bottom-dock" aria-label="Valve Control Dock">
+        <div class="dock-group">
+          <span class="dock-title">NODE ALPHA (LEFT)</span>
+          <div class="dock-buttons">
+            <button class="valve-btn valve-intake" data-valve="alpha-in">
+              <span class="keycap">Q</span>
+              <span>INTAKE +</span>
+            </button>
+            <button class="valve-btn valve-vent" data-valve="alpha-out">
+              <span class="keycap">A</span>
+              <span>VENT −</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dock-center-actions">
+          <button id="btn-equalize" class="valve-btn valve-sync" data-valve="equalize">
+            <span class="keycap">SPACE</span>
+            <span>SYNC CHAMBERS</span>
+          </button>
+        </div>
+
+        <div class="dock-group">
+          <span class="dock-title">NODE BETA (RIGHT)</span>
+          <div class="dock-buttons">
+            <button class="valve-btn valve-intake" data-valve="beta-in">
+              <span class="keycap">E</span>
+              <span>INTAKE +</span>
+            </button>
+            <button class="valve-btn valve-vent" data-valve="beta-out">
+              <span class="keycap">D</span>
+              <span>VENT −</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Pause Modal -->
+    <div id="modal-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="modal-card">
+        <div class="modal-eyebrow">PROTOCOL SUSPENDED</div>
+        <h2>SYSTEM PAUSED</h2>
+        <div class="modal-actions">
+          <button id="btn-pause-resume" class="btn btn-primary">RESUME PROTOCOL</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">RESTART SECTOR</button>
+          <button id="btn-pause-settings" class="btn btn-secondary">SETTINGS</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">ABORT TO MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="modal-card modal-wide">
+        <div class="modal-eyebrow">SYSTEM CONFIGURATION</div>
+        <h2>AUDIO &amp; DISPLAY</h2>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-volume">MASTER AUDIO VOLUME</label>
+              <span class="setting-desc">Synthesized ambient trench audio &amp; valve SFX</span>
+            </div>
+            <div class="setting-control">
+              <input type="range" id="setting-volume" min="0" max="100" value="70" />
+              <span id="setting-volume-val" class="range-val">70%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-mute">MUTE ALL AUDIO</label>
+              <span class="setting-desc">Silence underwater ambience and alerts</span>
+            </div>
+            <div class="setting-control">
+              <input type="checkbox" id="setting-mute" class="toggle-switch" />
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-shake">SCREEN SHAKE &amp; SURGE FX</label>
+              <span class="setting-desc">Camera feedback during pressure warnings</span>
+            </div>
+            <div class="setting-control">
+              <input type="checkbox" id="setting-shake" class="toggle-switch" checked />
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-hints">BRIDGE HINTS</label>
+              <span class="setting-desc">Display tactical guidance during operation</span>
+            </div>
+            <div class="setting-control">
+              <input type="checkbox" id="setting-hints" class="toggle-switch" checked />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-settings-close" class="btn btn-primary">SAVE &amp; CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions / Operations Manual Modal -->
+    <div id="modal-instructions" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Operations Manual">
+      <div class="modal-card modal-wide">
+        <div class="modal-eyebrow">OPERATOR BRIEFING // G1052</div>
+        <h2>OPERATIONS MANUAL</h2>
+
+        <div class="manual-grid">
+          <div class="manual-block">
+            <h3>1. OBJECTIVE</h3>
+            <p>Sterilize all sealed bio-trays inside <strong>Node Alpha</strong> and <strong>Node Beta</strong> by keeping the <strong>Central Autoclave Pressure</strong> inside the glowing <strong>Safe Operating Band</strong>.</p>
+          </div>
+          <div class="manual-block">
+            <h3>2. VALVE CONTROLS</h3>
+            <p>Click/hold the valve wheels on screen, use the bottom dock buttons, or use keyboard shortcuts: <strong>Q / A</strong> (Alpha Intake/Vent), <strong>E / D</strong> (Beta Intake/Vent), and <strong>SPACE</strong> to cross-equalize both chambers.</p>
+          </div>
+          <div class="manual-block">
+            <h3>3. CHAMBER SYNC</h3>
+            <p>If Alpha and Beta drift too far apart in pressure, transfer efficiency drops. Use <strong>SYNC CHAMBERS (Space)</strong> to balance them rapidly.</p>
+          </div>
+          <div class="manual-block">
+            <h3>4. ABYSSAL HAZARDS</h3>
+            <p>In deeper sectors, hydrothermal vents and abyssal Leviathan EMP pulses shift the safe band or surge chamber pressure. Watch the telegraphs and react fast!</p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-instructions-close" class="btn btn-primary">ACKNOWLEDGED</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <section id="screen-victory" class="screen screen-result" aria-label="Mission Complete">
+      <div class="result-card victory-card">
+        <div class="result-badge">STERILIZATION PROTOCOL COMPLETE</div>
+        <h2 id="victory-title">SECTOR CLEARED</h2>
+        <p id="victory-subtitle" class="result-desc">All bio-trays sterilized within nominal abyssal parameters.</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <span id="victory-score" class="stat-value hud-amber">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TRAYS CLEARED</span>
+            <span id="victory-trays" class="stat-value hud-cyan">0 / 0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">STABILITY RATING</span>
+            <span id="victory-rating" class="stat-value hud-violet">S-RANK</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-victory-next" class="btn btn-primary">PROCEED TO NEXT SECTOR</button>
+          <button id="btn-victory-replay" class="btn btn-secondary">REPLAY SECTOR</button>
+          <button id="btn-victory-menu" class="btn btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="screen-gameover" class="screen screen-result" aria-label="Protocol Failure">
+      <div class="result-card gameover-card">
+        <div class="result-badge danger-badge">AUTOCLAVE BREACH DETECTED</div>
+        <h2 id="gameover-title">PROTOCOL FAILED</h2>
+        <p id="gameover-reason" class="result-desc">Central chamber pressure exceeded structural tolerance.</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <span id="gameover-score" class="stat-value hud-amber">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TRAYS CLEARED</span>
+            <span id="gameover-trays" class="stat-value hud-cyan">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-gameover-retry" class="btn btn-primary">RETRY SECTOR</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary">SECTOR SELECT</button>
+          <button id="btn-gameover-menu" class="btn btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Ordered Vanilla JS Modules (Compatible with file:// and HTTP) -->
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="js/chambers.js"></script>
+  <script src="js/valves.js"></script>
+  <script src="js/gauge.js"></script>
+  <script src="js/trays.js"></script>
+  <script src="js/hazards.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
